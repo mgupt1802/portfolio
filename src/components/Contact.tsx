@@ -61,18 +61,19 @@ export function Contact() {
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
-          {/* Contact Info */}
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+          {/* Left Column: Contact Info + What You Get */}
           <motion.div
-            className="space-y-6"
+            className="flex flex-col gap-6 h-full"
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <div className="bg-zinc-900/50 backdrop-blur-xl border border-white/10 rounded-2xl p-8">
+            {/* Get In Touch */}
+            <div className="bg-zinc-900/50 backdrop-blur-xl border border-white/10 rounded-2xl p-8 flex-1 flex flex-col">
               <h3 className="text-2xl font-bold text-white mb-6">Get In Touch</h3>
-              <div className="space-y-4">
+              <div className="space-y-4 flex-1">
                 {contact.contactInfo.map((item, index) => (
                   <motion.a
                     key={item.label}
@@ -86,15 +87,15 @@ export function Contact() {
                     viewport={{ once: true }}
                     transition={{ duration: 0.3, delay: index * 0.1 }}
                   >
-                    <div className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl bg-gradient-to-br from-primary-500/20 to-accent-500/20 group-hover:from-primary-500/40 group-hover:to-accent-500/40 transition-all duration-300">
+                    <div className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl bg-gradient-to-br from-primary-500/20 to-accent-500/20 group-hover:from-primary-500/40 group-hover:to-accent-500/40 transition-all duration-300 flex-shrink-0">
                       {item.icon}
                     </div>
-                    <div className="flex-1">
+                    <div className="flex-1 min-w-0">
                       <p className="text-sm font-medium text-primary-400">{item.label}</p>
-                      <p className="text-white font-mono text-sm">{item.value}</p>
+                      <p className="text-white font-mono text-sm truncate">{item.value}</p>
                       <p className="text-xs text-zinc-500 mt-0.5">{item.description}</p>
                     </div>
-                    <svg className="w-5 h-5 text-zinc-500 group-hover:text-primary-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-5 h-5 text-zinc-500 group-hover:text-primary-400 transition-colors flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
                     </svg>
                   </motion.a>
@@ -102,21 +103,21 @@ export function Contact() {
               </div>
             </div>
 
-            {/* What I Offer */}
+            {/* What You Get */}
             <div className="bg-zinc-900/50 backdrop-blur-xl border border-white/10 rounded-2xl p-8">
               <h3 className="text-2xl font-bold text-white mb-6">What You Get</h3>
               <div className="grid sm:grid-cols-2 gap-4">
                 {contact.whatYouGet.map((item, index) => (
                   <motion.div
                     key={item.title}
-                    className="flex items-start gap-3 p-4 rounded-xl bg-zinc-800/50 border border-white/5 hover:border-primary-500/30 hover:bg-white/5 transition-all duration-300"
+                    className="flex items-start gap-3 p-4 rounded-xl bg-zinc-800/50 border border-white/5 hover:border-primary-500/30 hover:bg-white/5 transition-all duration-300 h-full"
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.3, delay: 0.2 + index * 0.05 }}
                   >
-                    <span className="text-2xl">{item.icon}</span>
-                    <div>
+                    <span className="text-2xl flex-shrink-0">{item.icon}</span>
+                    <div className="flex-1 min-w-0">
                       <h4 className="font-semibold text-white">{item.title}</h4>
                       <p className="text-sm text-zinc-400">{item.desc}</p>
                     </div>
@@ -126,14 +127,15 @@ export function Contact() {
             </div>
           </motion.div>
 
-          {/* Contact Form */}
+          {/* Contact Form - Right Column */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
+            className="h-full"
           >
-            <form onSubmit={handleSubmit} className="bg-zinc-900/50 backdrop-blur-xl border border-white/10 rounded-2xl p-8" noValidate>
+            <form onSubmit={handleSubmit} className="bg-zinc-900/50 backdrop-blur-xl border border-white/10 rounded-2xl p-8 h-full flex flex-col" noValidate>
               <div className="grid sm:grid-cols-2 gap-4 mb-4">
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium text-zinc-300 mb-2">
@@ -242,7 +244,7 @@ export function Contact() {
                 </div>
               </div>
 
-              <div className="mb-6">
+              <div className="mb-6 flex-1">
                 <label htmlFor="message" className="block text-sm font-medium text-zinc-300 mb-2">
                   Project Details *
                 </label>

@@ -14,7 +14,7 @@ export function Hero() {
   ]
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center pt-16 overflow-hidden">
+    <section className="relative min-h-screen flex items-center justify-center pt-16 overflow-hidden pb-20">
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20">
         <div className="text-center">
           {/* Badge */}
@@ -30,13 +30,13 @@ export function Hero() {
               transition={{ duration: 1.5, repeat: Infinity }}
             />
             <span className="text-sm font-medium text-zinc-300">
-              Open to Freelance & Contract Work
+              Open to Freelance &amp; Contract Work
             </span>
             <span className="text-xs text-zinc-500">|</span>
             <span className="text-sm font-medium text-primary-400">5+ Years Experience</span>
           </motion.div>
 
-          {/* Name & Title */}
+          {/* Name &amp; Title */}
           <motion.h1
             className="mb-6 text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight"
             initial={{ opacity: 0, y: 30 }}
@@ -139,14 +139,25 @@ export function Hero() {
           </motion.div>
         </div>
 
-        {/* Scroll Indicator */}
+        {/* Scroll Indicator - Fixed position, responsive */}
         <motion.div
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-zinc-500"
-          animate={{ y: [0, 10, 0] }}
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-zinc-500 hidden sm:block"
+          animate={{ y: [0, 8, 0] }}
           transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
         >
           <span className="text-xs uppercase tracking-widest">Scroll to explore</span>
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+          </svg>
+        </motion.div>
+
+        {/* Mobile Scroll Indicator - simpler */}
+        <motion.div
+          className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 text-zinc-500 sm:hidden"
+          animate={{ y: [0, 6, 0] }}
+          transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
+        >
+          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
           </svg>
         </motion.div>
