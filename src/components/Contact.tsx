@@ -40,11 +40,11 @@ export function Contact() {
   const { contact } = config
 
   return (
-    <section id="contact" className="relative py-20 sm:py-28 lg:py-32 overflow-hidden">
+    <section id="contact" className="relative py-16 sm:py-20 lg:py-28 overflow-hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <motion.div
-          className="text-center mb-16"
+          className="text-center mb-12 sm:mb-16"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -53,49 +53,50 @@ export function Contact() {
           <span className="inline-block px-4 py-1.5 rounded-full bg-primary-500/10 text-primary-400 text-sm font-medium mb-4">
             Let's Work Together
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-4">
             Start Your <span className="bg-gradient-to-r from-primary-400 to-accent-500 bg-clip-text text-transparent"> Next Project </span>
           </h2>
-          <p className="max-w-2xl mx-auto text-lg text-zinc-400 leading-relaxed">
+          <p className="max-w-2xl mx-auto text-base sm:text-lg text-zinc-400 leading-relaxed">
             {contact.subtext}
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
-          {/* Left Column: Contact Info + What You Get - Equal height rows */}
+        {/* Mobile: Stack everything vertically */}
+        <div className="space-y-6 lg:grid lg:grid-cols-2 lg:gap-12 lg:space-y-0">
+          {/* Left Column: Contact Info + What You Get - Stack on mobile, side-by-side on lg */}
           <motion.div
-            className="grid grid-rows-[1fr_1fr] gap-6 h-full min-h-[500px]"
+            className="space-y-4 lg:grid lg:grid-rows-[1fr_1fr] lg:gap-6 min-h-[400px] lg:min-h-[500px]"
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
             {/* Get In Touch */}
-            <div className="bg-zinc-900/50 backdrop-blur-xl border border-white/10 rounded-2xl p-8 h-full flex flex-col">
-              <h3 className="text-2xl font-bold text-white mb-6 flex-shrink-0">Get In Touch</h3>
-              <div className="space-y-4 flex-1 overflow-hidden">
+            <div className="bg-zinc-900/50 backdrop-blur-xl border border-white/10 rounded-2xl p-6 sm:p-8 h-full flex flex-col">
+              <h3 className="text-xl sm:text-2xl font-bold text-white mb-4 sm:mb-6 flex-shrink-0">Get In Touch</h3>
+              <div className="space-y-3 sm:space-y-4 flex-1 overflow-hidden">
                 {contact.contactInfo.map((item, index) => (
                   <motion.a
                     key={item.label}
                     href={item.href}
                     target={item.href.startsWith('http') ? '_blank' : undefined}
                     rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                    className="flex items-start gap-4 p-4 rounded-xl bg-zinc-800/50 border border-white/5 hover:border-primary-500/30 hover:bg-white/5 transition-all duration-300 group"
-                    whileHover={{ x: 4 }}
+                    className="flex items-start gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl bg-zinc-800/50 border border-white/5 hover:border-primary-500/30 hover:bg-white/5 transition-all duration-300 group"
+                    whileHover={{ x: 3 }}
                     initial={{ opacity: 0, x: -20 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.3, delay: index * 0.1 }}
                   >
-                    <div className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl bg-gradient-to-br from-primary-500/20 to-accent-500/20 group-hover:from-primary-500/40 group-hover:to-accent-500/40 transition-all duration-300 flex-shrink-0">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center text-xl sm:text-2xl bg-gradient-to-br from-primary-500/20 to-accent-500/20 group-hover:from-primary-500/40 group-hover:to-accent-500/40 transition-all duration-300 flex-shrink-0">
                       {item.icon}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium text-primary-400">{item.label}</p>
-                      <p className="text-white font-mono text-sm truncate">{item.value}</p>
+                      <p className="text-xs sm:text-sm font-medium text-primary-400">{item.label}</p>
+                      <p className="text-sm sm:text-base font-mono text-white truncate">{item.value}</p>
                       <p className="text-xs text-zinc-500 mt-0.5">{item.description}</p>
                     </div>
-                    <svg className="w-5 h-5 text-zinc-500 group-hover:text-primary-400 transition-colors flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-4 h-4 sm:w-5 sm:h-5 text-zinc-500 group-hover:text-primary-400 transition-colors flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
                     </svg>
                   </motion.a>
@@ -104,22 +105,22 @@ export function Contact() {
             </div>
 
             {/* What You Get */}
-            <div className="bg-zinc-900/50 backdrop-blur-xl border border-white/10 rounded-2xl p-8 h-full flex flex-col">
-              <h3 className="text-2xl font-bold text-white mb-6 flex-shrink-0">What You Get</h3>
-              <div className="grid sm:grid-cols-2 gap-4 flex-1">
+            <div className="bg-zinc-900/50 backdrop-blur-xl border border-white/10 rounded-2xl p-6 sm:p-8 h-full flex flex-col">
+              <h3 className="text-xl sm:text-2xl font-bold text-white mb-4 sm:mb-6 flex-shrink-0">What You Get</h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 flex-1">
                 {contact.whatYouGet.map((item, index) => (
                   <motion.div
                     key={item.title}
-                    className="flex items-start gap-3 p-4 rounded-xl bg-zinc-800/50 border border-white/5 hover:border-primary-500/30 hover:bg-white/5 transition-all duration-300 h-full flex-1 flex flex-col"
+                    className="flex items-start gap-3 p-4 rounded-xl bg-zinc-800/50 border border-white/5 hover:border-primary-500/30 hover:bg-white/5 transition-all duration-300 h-full flex-1 flex flex-col justify-center"
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.3, delay: 0.2 + index * 0.05 }}
                   >
-                    <span className="text-2xl flex-shrink-0">{item.icon}</span>
+                    <span className="text-xl sm:text-2xl flex-shrink-0">{item.icon}</span>
                     <div className="flex-1 min-w-0 flex flex-col justify-center">
-                      <h4 className="font-semibold text-white">{item.title}</h4>
-                      <p className="text-sm text-zinc-400">{item.desc}</p>
+                      <h4 className="font-semibold text-white text-sm sm:text-base">{item.title}</h4>
+                      <p className="text-xs sm:text-sm text-zinc-400">{item.desc}</p>
                     </div>
                   </motion.div>
                 ))}
@@ -133,10 +134,10 @@ export function Contact() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="h-full min-h-[500px]"
+            className="min-h-[400px] lg:min-h-[500px]"
           >
-            <form onSubmit={handleSubmit} className="bg-zinc-900/50 backdrop-blur-xl border border-white/10 rounded-2xl p-8 h-full flex flex-col" noValidate>
-              <div className="grid sm:grid-cols-2 gap-4 mb-4">
+            <form onSubmit={handleSubmit} className="bg-zinc-900/50 backdrop-blur-xl border border-white/10 rounded-2xl p-6 sm:p-8 h-full flex flex-col" noValidate>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-4">
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium text-zinc-300 mb-2">
                     Name *
@@ -169,7 +170,7 @@ export function Contact() {
                 </div>
               </div>
 
-              <div className="grid sm:grid-cols-2 gap-4 mb-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-4">
                 <div>
                   <label htmlFor="company" className="block text-sm font-medium text-zinc-300 mb-2">
                     Company
@@ -205,7 +206,7 @@ export function Contact() {
                 </div>
               </div>
 
-              <div className="grid sm:grid-cols-2 gap-4 mb-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-4">
                 <div>
                   <label htmlFor="budget" className="block text-sm font-medium text-zinc-300 mb-2">
                     Budget Range
@@ -244,7 +245,7 @@ export function Contact() {
                 </div>
               </div>
 
-              <div className="mb-6 flex-1">
+              <div className="mb-4 flex-1">
                 <label htmlFor="message" className="block text-sm font-medium text-zinc-300 mb-2">
                   Project Details *
                 </label>
@@ -252,7 +253,7 @@ export function Contact() {
                   id="message"
                   name="message"
                   required
-                  rows={5}
+                  rows={4}
                   value={formData.message}
                   onChange={handleChange}
                   className="w-full px-4 py-3 bg-zinc-800/50 border border-white/10 rounded-xl text-white placeholder-zinc-500 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 focus:outline-none transition-all resize-none"
