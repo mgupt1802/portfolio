@@ -9,13 +9,24 @@ export function Footer() {
   const currentYear = new Date().getFullYear()
   const { footer, personal } = config
 
+  // Get unique featured projects (avoid duplicate GitHub URLs)
+  const uniqueFeaturedProjects = config.projects.items
+    .filter(p => p.featured)
+    .reduce((acc, project) => {
+      if (!acc.some(p => p.github === project.github)) {
+        acc.push(project)
+      }
+      return acc
+    }, [] as typeof config.projects.items)
+    .slice(0, 4)
+
   return (
     <footer className="relative border-t border-white/10 bg-zinc-950/80 backdrop-blur-xl">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
           {/* Brand */}
           <motion.div
-            className="lg:col-span-1"
+            className="lg:col-span-2 sm:col-span-2"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -29,7 +40,7 @@ export function Footer() {
                 {personal.name}
               </span>
             </Link>
-            <p className="text-zinc-400 text-sm leading-relaxed mb-6">
+            <p className="text-zinc-400 text-sm leading-relaxed mb-6 max-w-xs">
               Senior Software Engineer building production-grade cloud-native systems, AI infrastructure, and developer platforms.
             </p>
             <div className="flex gap-4">
@@ -118,7 +129,7 @@ export function Footer() {
             </ul>
           </motion.nav>
 
-          {/* Featured Projects */}
+          {/* Featured Projects - Unique by GitHub URL */}
           <motion.nav
             className="lg:col-span-1"
             initial={{ opacity: 0, y: 20 }}
@@ -129,7 +140,7 @@ export function Footer() {
           >
             <h4 className="font-semibold text-white mb-4">Featured Projects</h4>
             <ul className="space-y-3">
-              {config.projects.items.filter(p => p.featured).slice(0, 4).map((project) => (
+              {uniqueFeaturedProjects.map((project) => (
                 <li key={project.title}>
                   <a
                     href={project.github}
@@ -189,11 +200,11 @@ export function Footer() {
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.5 }}
         >
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-            <p className="text-sm text-zinc-500">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <p className="text-sm text-zinc-500 text-center sm:text-left">
               {footer.copyright}
             </p>
-            <div className="flex items-center gap-6 text-sm text-zinc-500">
+            <div className="flex items-center gap-6 text-sm text-zinc-500 justify-center sm:justify-end">
               <Link href="#contact" className="hover:text-primary-400 transition-colors">
                 Hire Me
               </Link>
