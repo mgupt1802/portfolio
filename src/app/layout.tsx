@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Inter, JetBrains_Mono, Space_Grotesk } from 'next/font/google'
 import './globals.css'
+import { config } from '@/lib/config'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -25,14 +26,14 @@ const spaceGrotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Mohit Gupta | Software Engineer Lead | AI/LLM & Cloud Native',
-    template: '%s | Mohit Gupta',
+    default: config.seo.title,
+    template: '%s | ' + config.personal.name,
   },
-  description: 'Software Engineer Lead with 5+ years building AI/LLM platforms, cloud-native systems, and developer tools. Expert in Spring Boot, Kubernetes, Deno, and AI/ML platform engineering.',
-  keywords: ['Software Engineer', 'AI Engineer', 'LLM', 'Spring Boot', 'Kubernetes', 'Deno', 'Cloud Native', 'MCP', 'AI Platform'],
-  authors: [{ name: 'Mohit Gupta', url: 'https://github.com/mgupt1802' }],
-  creator: 'Mohit Gupta',
-  publisher: 'Mohit Gupta',
+  description: config.seo.description,
+  keywords: config.seo.keywords,
+  authors: [{ name: config.personal.name, url: config.personal.github }],
+  creator: config.personal.name,
+  publisher: config.personal.name,
   robots: {
     index: true,
     follow: true,
@@ -47,15 +48,15 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://mgupt1802.github.io',
-    siteName: 'Mohit Gupta | Software Engineer Lead',
-    title: 'Mohit Gupta | Software Engineer Lead | AI/LLM & Cloud Native',
-    description: 'Software Engineer Lead with 5+ years building AI/LLM platforms, cloud-native systems, and developer tools.',
+    url: config.personal.portfolio,
+    siteName: config.personal.name + ' | ' + config.personal.title,
+    title: config.seo.title,
+    description: config.seo.description,
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Mohit Gupta | Software Engineer Lead',
-    description: 'Software Engineer Lead with 5+ years building AI/LLM platforms, cloud-native systems, and developer tools.',
+    title: config.personal.name + ' | ' + config.personal.title,
+    description: config.seo.description,
     creator: '@mgupt1802',
   },
   icons: {

@@ -2,20 +2,10 @@
 
 import { motion } from 'framer-motion'
 import { cn } from '@/lib/utils'
+import { config } from '@/lib/config'
 
 export function About() {
-  const skills = [
-    { name: 'Java / Spring Boot', level: 95, category: 'Backend' },
-    { name: 'Kubernetes / Docker', level: 90, category: 'DevOps' },
-    { name: 'CI/CD (GitHub Actions)', level: 90, category: 'DevOps' },
-    { name: 'Python / TypeScript', level: 85, category: 'Backend' },
-    { name: 'React / Next.js', level: 80, category: 'Frontend' },
-    { name: 'AI / LLM Engineering', level: 85, category: 'AI' },
-    { name: 'PostgreSQL / Redis', level: 85, category: 'Database' },
-    { name: 'Observability (Prometheus/Grafana)', level: 80, category: 'DevOps' },
-    { name: 'System Design / Architecture', level: 90, category: 'Architecture' },
-    { name: 'MCP / Agent Protocols', level: 80, category: 'AI' },
-  ]
+  const { about } = config
 
   return (
     <section id="about" className="relative py-20 sm:py-28 lg:py-32 overflow-hidden">
@@ -35,9 +25,7 @@ export function About() {
             Building <span className="bg-gradient-to-r from-primary-400 to-accent-500 bg-clip-text text-transparent"> Production-Ready Systems </span> at Scale
           </h2>
           <p className="max-w-2xl mx-auto text-lg text-zinc-400 leading-relaxed">
-            Software Engineer Lead with 5+ years in healthcare technology, building AI-assisted engineering
-            workflows on a foundation of high-scale backend and cloud systems (Java, Python, Spring Boot, Kafka, AWS).
-            Leads a 5-engineer team applying LLMs to code review and automation. Built a Hackathon-winning LLM vulnerability fixer adopted by 50+ engineers.
+            {config.personal.summary}
           </p>
         </motion.div>
 
@@ -72,12 +60,7 @@ export function About() {
 
             {/* Highlights */}
             <div className="grid sm:grid-cols-2 gap-4">
-              {[
-                { icon: '☁️', title: 'Cloud Native', desc: 'K8s, Helm, Kustomize, AWS' },
-                { icon: '🔄', title: 'GitOps & CI/CD', desc: 'GitHub Actions, ArgoCD, Jenkins' },
-                { icon: '🤖', title: 'AI Engineering', desc: 'MCP, RAG, LLM Evals, RLHF' },
-                { icon: '📊', title: 'Observability', desc: 'Prometheus, Grafana, OpenTelemetry' },
-              ].map((item, index) => (
+              {about.highlights.map((item, index) => (
                 <motion.div
                   key={item.title}
                   className="p-5 bg-zinc-900/50 backdrop-blur-xl border border-white/10 rounded-xl hover:border-primary-500/30 hover:bg-white/5 transition-all duration-300"
@@ -110,7 +93,7 @@ export function About() {
               </h3>
 
               <div className="space-y-6">
-                {skills.map((skill, index) => (
+                {about.skills.map((skill, index) => (
                   <motion.div
                     key={skill.name}
                     className="group"

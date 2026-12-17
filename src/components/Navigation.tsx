@@ -4,14 +4,9 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
 import { cn } from '@/lib/utils'
+import { config } from '@/lib/config'
 
-const navItems = [
-  { href: '#about', label: 'About' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#projects', label: 'Projects' },
-  { href: '#experience', label: 'Experience' },
-  { href: '#contact', label: 'Contact' },
-]
+const navItems = config.nav.links
 
 export function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false)
@@ -77,7 +72,7 @@ export function Navigation() {
                 <span className="text-white text-sm font-mono">MG</span>
               </motion.div>
               <span className="hidden sm:block bg-gradient-to-r from-primary-400 via-accent-500 to-primary-400 bg-clip-text text-transparent">
-                Mohit Gupta
+                {config.personal.name}
               </span>
             </Link>
 

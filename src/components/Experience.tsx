@@ -2,71 +2,9 @@
 
 import { motion } from 'framer-motion'
 import { cn } from '@/lib/utils'
+import { config } from '@/lib/config'
 
-const experiences = [
-  {
-    role: 'Software Engineer Lead',
-    company: 'Healthcare Technology Company',
-    period: 'Aug 2026 — Present',
-    location: 'Gurgaon, India',
-    description: 'Leading a team of 5 engineers, setting technical direction for AI-assisted delivery: AI-driven code review, prompt-engineered automation and LLM-based tooling. Own technical evaluation of AI-generated code and automation output before production rollout. Mentor engineers on responsible use of AI tooling in Java/Spring Boot and DevOps workflows while maintaining sprint delivery and code-quality standards.',
-    achievements: [
-      'Lead a team of 5 engineers building AI-assisted engineering workflows',
-      'Own technical evaluation of AI-generated code and automation output before production rollout',
-      'Mentor engineers on responsible use of AI tooling in Java/Spring Boot and DevOps workflows',
-      'Holding sprint delivery and code-quality standards while team adopts AI-assisted review',
-    ],
-    tech: ['Java', 'Spring Boot', 'Python', 'LLM', 'AI', 'Kubernetes', 'AWS', 'GitHub Actions'],
-    type: 'full-time',
-  },
-  {
-    role: 'Senior Software Engineer',
-    company: 'Healthcare Technology Company',
-    period: 'Feb 2025 — Aug 2026',
-    location: 'Gurgaon, India',
-    description: 'Built an AI-powered security remediation tool that won internal Hackathon 2025, cutting remediation time from 3 days to 1. Led 6 engineers on infrastructure migration and DevOps projects, achieving 100% sprint delivery through design reviews and pair programming.',
-    achievements: [
-      'Built AI-powered security remediation tool (Hackathon 2025 Winner) cutting remediation from 3 days to 1, adopted by 50+ engineers',
-      'Led 6 engineers on infrastructure migration and DevOps projects with 100% sprint delivery',
-      'Migrated 100+ CI/CD pipelines from Jenkins to GitHub Actions, raising deployment speed 30% and lowering failure rate 25%',
-      'Migrated 20+ legacy services to cloud-native microservices (Spring Boot, Kafka, AWS), reducing system downtime by 40%',
-      'Upgraded Apache Airflow from v2.x to v3.x across 200+ DAGs with zero data-pipeline downtime',
-      'Moved 150+ repositories to central JFrog Artifactory with centralized auth, automated image deployments and security patching for 50+ engineers',
-      'Managed Docker and Kubernetes deployments with SSO, load balancing and blue-green staging strategies',
-    ],
-    tech: ['Java', 'Spring Boot', 'Kafka', 'AWS', 'Kubernetes', 'Docker', 'GitHub Actions', 'Jenkins', 'JFrog Artifactory', 'Apache Airflow', 'LLM'],
-    type: 'full-time',
-  },
-  {
-    role: 'Software Engineer',
-    company: 'Healthcare Technology Company',
-    period: 'Oct 2021 — Feb 2025',
-    location: 'Gurgaon, India',
-    description: 'Developed backend APIs (Spring Boot, Kafka, AWS Lambda) supporting 10M+ daily healthcare transactions at 99.9% uptime across 10+ modules. Managed Kafka consumers processing 25M+ transactions/day and improved claims report generation by 50% through SQL query and index optimization.',
-    achievements: [
-      'Developed backend APIs (Spring Boot, Kafka, AWS Lambda) supporting 10M+ daily healthcare transactions at 99.9% uptime across 10+ modules',
-      'Managed Kafka consumers processing 25M+ transactions/day',
-      'Improved claims report generation by 50% through SQL query and index optimization',
-      'Integrated SonarQube static analysis into Jenkins pipelines and led code reviews across 10+ modules, cutting code quality issues by 40% and supporting compliance',
-    ],
-    tech: ['Java', 'Spring Boot', 'Kafka', 'AWS Lambda', 'AWS', 'SQL', 'SonarQube', 'Jenkins', 'PostgreSQL'],
-    type: 'full-time',
-  },
-  {
-    role: 'AI Evaluator (Freelance)',
-    company: 'Alignerr, Outlier AI, Micro1, Mercor',
-    period: '2024 — Present',
-    location: 'Remote',
-    description: 'Rate LLM-generated code and text for correctness, reasoning quality and instruction adherence across frontier AI platforms. Apply prompt engineering and structured annotation to support fine-tuning and RLHF pipelines for coding and technical-reasoning tasks. Assess AI-generated code for correctness, security and best practices using production Java/Python experience.',
-    achievements: [
-      'Rate LLM-generated code and text for correctness, reasoning quality and instruction adherence across frontier AI platforms',
-      'Apply prompt engineering and structured annotation to support fine-tuning and RLHF pipelines for coding and technical-reasoning tasks',
-      'Assess AI-generated code for correctness, security and best practices using production Java/Python experience',
-    ],
-    tech: ['LLM Evaluation', 'Prompt Engineering', 'RLHF', 'Technical Annotation', 'Java', 'Python', 'AI Security'],
-    type: 'contract',
-  },
-]
+const experiences = config.experience
 
 export function Experience() {
   return (
@@ -121,7 +59,7 @@ export function Experience() {
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary-500/5 via-transparent to-accent-500/5" />
           <div className="relative flex flex-col md:flex-row md:items-center md:justify-between gap-6">
             <div>
-              <h3 className="text-2xl font-bold text-white mb-2">Open for Freelance & Contract Work</h3>
+              <h3 className="text-2xl font-bold text-white mb-2">{config.personal.availability}</h3>
               <p className="text-zinc-300 max-w-2xl">
                 Available for short-term contracts, architecture reviews, platform engineering engagements,
                 and AI/ML infrastructure projects. Let's build something exceptional together.

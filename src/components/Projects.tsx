@@ -2,65 +2,24 @@
 
 import { motion } from 'framer-motion'
 import { cn } from '@/lib/utils'
+import { config } from '@/lib/config'
 
-const projects = [
-  {
-    title: 'Dependabot Security Auto-Fixer',
-    description: 'Hackathon 2025 Winner. Built a scheduled GitHub Actions workflow that reads pom.xml, detects Dependabot CVEs and applies fixes using an LLM with a curated knowledge base of common CVE resolutions. Designed the LLM output evaluation step, validating fixes for correctness and safety before deployment; cut remediation from 3 days to under 1 with no manual intervention after setup. Adopted by 50+ engineers.',
-    tech: ['GitHub Actions', 'LLM', 'Java', 'Maven', 'Security'],
-    category: 'AI Engineering',
-    github: 'https://github.com/mgupt1802/mcp-server-boilerplate',
-    featured: true,
-    highlights: ['Hackathon Winner', 'LLM-based Fixes', 'Auto-Evaluation', '50+ Engineers'],
-  },
-  {
-    title: 'Qlasses.com - E-Learning Platform',
-    description: 'Live e-learning platform with affiliate marketing and role-based dashboards. Redis-cached APIs gave 90% faster responses, supporting 5,000+ concurrent users on AWS. Built with Node.js, MongoDB, React.js, Redis, and AWS.',
-    tech: ['Node.js', 'MongoDB', 'React.js', 'Redis', 'AWS'],
-    category: 'Full Stack',
-    github: 'https://github.com/mgupt1802/local-mcp-sqlite',
-    featured: true,
-    highlights: ['5K+ Concurrent Users', '90% Faster APIs', 'Affiliate Marketing', 'Role-based Dashboards'],
-  },
-  {
-    title: 'MCP Server Boilerplate',
-    description: 'Production-ready Model Context Protocol server with Spring Boot 3.3, WebFlux, Kubernetes-native deployment, full observability stack (Prometheus, Grafana, Jaeger), GitOps with ArgoCD, and multi-arch Docker builds.',
-    tech: ['Java 21', 'Spring Boot 3.3', 'Kubernetes', 'Docker', 'Prometheus', 'Grafana', 'ArgoCD', 'Gradle'],
-    category: 'Platform Engineering',
-    github: 'https://github.com/mgupt1802/mcp-server-boilerplate',
-    featured: true,
-    highlights: ['MCP 1.0 Spec', 'WebSocket + SSE', 'K8s Operator Ready', 'SBOM Generation'],
-  },
-  {
-    title: 'Local MCP SQLite Server',
-    description: 'Deno-based MCP server with stdio transport for Claude Desktop. Full CRUD for notes, key-value store, and file operations. Type-safe with Zod schemas, comprehensive test suite, and GitHub Actions CI.',
-    tech: ['Deno', 'TypeScript', 'SQLite', 'MCP SDK', 'Zod', 'GitHub Actions'],
-    category: 'AI Engineering',
-    github: 'https://github.com/mgupt1802/local-mcp-sqlite',
-    featured: true,
-    highlights: ['stdio Transport', 'File Operations', 'Key-Value Store', 'Schema Validation'],
-  },
-  {
-    title: 'Portfolio Website',
-    description: 'Stunning Next.js 14 portfolio with App Router, Tailwind CSS, Framer Motion animations, Three.js background effects, glassmorphism UI, and optimized for freelancing lead generation.',
-    tech: ['Next.js 14', 'React 18', 'Tailwind CSS', 'Framer Motion', 'Three.js', 'TypeScript'],
-    category: 'Frontend Engineering',
-    github: 'https://github.com/mgupt1802/portfolio',
-    featured: false,
-    highlights: ['App Router', '3D Background', 'Glassmorphism', 'Scroll Animations'],
-  },
-  {
-    title: 'Healthcare Transaction Processing APIs',
-    description: 'Backend APIs (Spring Boot, Kafka, AWS Lambda) supporting 10M+ daily healthcare transactions at 99.9% uptime across 10+ modules. Managed Kafka consumers processing 25M+ transactions/day; improved claims report generation by 50% through SQL query and index optimization.',
-    tech: ['Java', 'Spring Boot', 'Kafka', 'AWS Lambda', 'SQL', 'PostgreSQL'],
-    category: 'Backend Architecture',
-    github: 'https://github.com/mgupt1802/mcp-server-boilerplate',
-    featured: false,
-    highlights: ['10M+ Daily Transactions', '99.9% Uptime', '50% Faster Reports', '25M+ Kafka Msgs/Day'],
-  },
-]
+const projects = config.projects.items
+
+// Sort: featured first, then projects with demo links, then by category
+const sortedProjects = [...projects].sort((a, b) => {
+  // Featured first
+  if (a.featured && !b.featured) return -1
+  if (!a.featured && b.featured) return 1
+  // Demo links second
+  if (a.demo && !b.demo) return -1
+  if (!a.demo && b.demo) return 1
+  return 0
+})
 
 export function Projects() {
+  const { projects: projectsConfig } = config
+
   return (
     <section id="projects" className="relative py-20 sm:py-28 lg:py-32 overflow-hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -92,7 +51,7 @@ export function Projects() {
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.2 }}
         >
-          {['All', 'AI Engineering', 'Platform Engineering', 'Full Stack', 'Frontend Engineering', 'Backend Architecture'].map((filter, index) => (
+          {projectsConfig.filterCategories.map((filter, index) => (
             <motion.button
               key={filter}
               className={cn(
@@ -112,7 +71,7 @@ export function Projects() {
 
         {/* Projects Grid */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {projects.map((project, index) => (
+          {sortedProjects.map((project, index) => (
             <ProjectCard key={project.title} project={project} index={index} />
           ))}
         </div>
@@ -211,20 +170,38 @@ function ProjectCard({ project, index }: { project: typeof projects[0]; index: n
         )}
       </div>
 
-      {/* GitHub Link */}
-      <motion.a
-        href={project.github}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline-flex items-center gap-2 w-full justify-center px-4 py-2.5 text-sm font-medium text-zinc-300 bg-zinc-800/50 rounded-xl border border-white/10 hover:border-primary-500/50 hover:text-white hover:bg-primary-500/10 transition-all duration-300 group"
-        whileHover={{ scale: 1.02 }}
-        whileTap={{ scale: 0.98 }}
-      >
-        <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M12 0C5.373 0 0 5.373 0 12c0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.4 3-.405 1.02.005 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.605-.015 2.896-.015 3.286 0 .318.21.69.825.57C20.565 21.797 24 17.297 24 12c0-6.627-5.373-12-12-12z" />
-        </svg>
-        View Code
-      </motion.a>
+      {/* Links */}
+      <div className="flex flex-wrap gap-3">
+        <motion.a
+          href={project.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-zinc-300 bg-zinc-800/50 rounded-xl border border-white/10 hover:border-primary-500/50 hover:text-white hover:bg-primary-500/10 transition-all duration-300 group"
+          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.98 }}
+        >
+          <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 0C5.373 0 0 5.373 0 12c0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.4 3-.405 1.02.005 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.605-.015 2.896-.015 3.286 0 .318.21.69.825.57C20.565 21.797 24 17.297 24 12c0-6.627-5.373-12-12-12z" />
+          </svg>
+          View Code
+        </motion.a>
+
+        {project.demo && (
+          <motion.a
+            href={project.demo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-zinc-950 bg-gradient-to-r from-primary-400 to-accent-500 rounded-xl shadow-lg shadow-primary-400/30 hover:shadow-xl hover:shadow-primary-400/50 transition-all duration-300"
+            whileHover={{ scale: 1.02, y: -2 }}
+            whileTap={{ scale: 0.98 }}
+          >
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+            Live Demo
+          </motion.a>
+        )}
+      </div>
 
       {/* Glow Effect */}
       <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary-500/10 to-accent-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />

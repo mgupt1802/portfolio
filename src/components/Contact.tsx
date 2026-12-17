@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { cn } from '@/lib/utils'
+import { config } from '@/lib/config'
 
 export function Contact() {
   const [formData, setFormData] = useState({
@@ -36,36 +37,7 @@ export function Contact() {
     setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }))
   }
 
-  const contactInfo = [
-    {
-      icon: '📧',
-      label: 'Email',
-      value: 'mgupt1802@gmail.com',
-      href: 'mailto:mgupt1802@gmail.com',
-      description: 'Best for project inquiries',
-    },
-    {
-      icon: '💼',
-      label: 'LinkedIn',
-      value: 'linkedin.com/in/guptamohit004',
-      href: 'https://linkedin.com/in/guptamohit004',
-      description: 'Professional network',
-    },
-    {
-      icon: '🐙',
-      label: 'GitHub',
-      value: 'github.com/mgupt1802',
-      href: 'https://github.com/mgupt1802',
-      description: 'Open source & code',
-    },
-    {
-      icon: '🌐',
-      label: 'Portfolio',
-      value: 'portfolio-gamma.vercel.app',
-      href: 'https://portfolio-gamma.vercel.app',
-      description: 'Live portfolio website',
-    },
-  ]
+  const { contact } = config
 
   return (
     <section id="contact" className="relative py-20 sm:py-28 lg:py-32 overflow-hidden">
@@ -85,8 +57,7 @@ export function Contact() {
             Start Your <span className="bg-gradient-to-r from-primary-400 to-accent-500 bg-clip-text text-transparent"> Next Project </span>
           </h2>
           <p className="max-w-2xl mx-auto text-lg text-zinc-400 leading-relaxed">
-            Have a challenging project in mind? I'd love to hear about it. Whether it's a platform migration,
-            AI integration, or building something from scratch — let's discuss how I can help.
+            {contact.subtext}
           </p>
         </motion.div>
 
@@ -102,7 +73,7 @@ export function Contact() {
             <div className="bg-zinc-900/50 backdrop-blur-xl border border-white/10 rounded-2xl p-8">
               <h3 className="text-2xl font-bold text-white mb-6">Get In Touch</h3>
               <div className="space-y-4">
-                {contactInfo.map((item, index) => (
+                {contact.contactInfo.map((item, index) => (
                   <motion.a
                     key={item.label}
                     href={item.href}
@@ -135,14 +106,7 @@ export function Contact() {
             <div className="bg-zinc-900/50 backdrop-blur-xl border border-white/10 rounded-2xl p-8">
               <h3 className="text-2xl font-bold text-white mb-6">What You Get</h3>
               <div className="grid sm:grid-cols-2 gap-4">
-                {[
-                  { icon: '🚀', title: 'Production-Ready Code', desc: 'Clean, tested, documented' },
-                  { icon: '🏗️', title: 'Architecture First', desc: 'Scalable, maintainable design' },
-                  { icon: '⚡', title: 'Fast Delivery', desc: 'Automated CI/CD, zero-downtime' },
-                  { icon: '🤝', title: 'Transparent Process', desc: 'Weekly updates, clear comms' },
-                  { icon: '🔒', title: 'Security Focused', desc: 'Threat modeling, best practices' },
-                  { icon: '📚', title: 'Knowledge Transfer', desc: 'Docs, runbooks, training' },
-                ].map((item, index) => (
+                {contact.whatYouGet.map((item, index) => (
                   <motion.div
                     key={item.title}
                     className="flex items-start gap-3 p-4 rounded-xl bg-zinc-800/50 border border-white/5 hover:border-primary-500/30 hover:bg-white/5 transition-all duration-300"
@@ -232,12 +196,9 @@ export function Contact() {
                     style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2716%27 height=%2716%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%2371717A%27 stroke-width=%272%27%3E%3Cpath d=%27M6 9l6 6 6-6%27/%3E%3C/svg%3E")', backgroundPosition: 'right 12px center' }}
                   >
                     <option value="">Select project type</option>
-                    <option value="platform-engineering">Platform Engineering / K8s</option>
-                    <option value="ai-engineering">AI / LLM Engineering</option>
-                    <option value="backend">Backend / Microservices</option>
-                    <option value="devops">DevOps / CI/CD / GitOps</option>
-                    <option value="architecture">System Architecture Review</option>
-                    <option value="other">Other</option>
+                    {contact.formFields.projectTypes.map((opt) => (
+                      <option key={opt.value} value={opt.value}>{opt.label}</option>
+                    ))}
                   </select>
                 </div>
               </div>
@@ -256,11 +217,9 @@ export function Contact() {
                     style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2716%27 height=%2716%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%2371717A%27 stroke-width=%272%27%3E%3Cpath d=%27M6 9l6 6 6-6%27/%3E%3C/svg%3E")', backgroundPosition: 'right 12px center', backgroundRepeat: 'no-repeat' }}
                   >
                     <option value="">Select budget</option>
-                    <option value="10k-25k">$10K - $25K</option>
-                    <option value="25k-50k">$25K - $50K</option>
-                    <option value="50k-100k">$50K - $100K</option>
-                    <option value="100k+">$100K+</option>
-                    <option value="hourly">Hourly / Retainer</option>
+                    {contact.formFields.budgetRanges.map((opt) => (
+                      <option key={opt.value} value={opt.value}>{opt.label}</option>
+                    ))}
                   </select>
                 </div>
                 <div>
@@ -276,12 +235,9 @@ export function Contact() {
                     style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2716%27 height=%2716%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%2371717A%27 stroke-width=%272%27%3E%3Cpath d=%27M6 9l6 6 6-6%27/%3E%3C/svg%3E")', backgroundPosition: 'right 12px center', backgroundRepeat: 'no-repeat' }}
                   >
                     <option value="">Select timeline</option>
-                    <option value="asap">ASAP</option>
-                    <option value="1-2weeks">1-2 weeks</option>
-                    <option value="1month">1 month</option>
-                    <option value="2-3months">2-3 months</option>
-                    <option value="3months+">3+ months</option>
-                    <option value="ongoing">Ongoing / Retainer</option>
+                    {contact.formFields.timelines.map((opt) => (
+                      <option key={opt.value} value={opt.value}>{opt.label}</option>
+                    ))}
                   </select>
                 </div>
               </div>
@@ -360,7 +316,7 @@ export function Contact() {
               </motion.button>
 
               <p className="text-center text-sm text-zinc-500 mt-4">
-                Or email directly: <a href="mailto:mgupt1802@gmail.com" className="text-primary-400 hover:underline">mgupt1802@gmail.com</a>
+                Or email directly: <a href={`mailto:${config.personal.email}`} className="text-primary-400 hover:underline">{config.personal.email}</a>
               </p>
             </form>
           </motion.div>
