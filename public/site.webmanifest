@@ -1,12 +1,13 @@
 {
   "name": "Mohit Gupta | Software Engineer Lead",
   "short_name": "Mohit Gupta",
-  "description": "Software Engineer Lead with 5+ years building AI/LLM platforms, cloud-native systems, and developer tools.",
+  "description": "Software Engineer Lead with 5+ years building AI-assisted engineering workflows, cloud-native platforms, and scalable backend systems. Expert in Java, Spring Boot, Kubernetes, AI/LLM Engineering.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0a0a0a",
-  "theme_color": "#0ea5e9",
+  "background_color": "#030712",
+  "theme_color": "#6366f1",
   "orientation": "portrait-primary",
+  "scope": "/",
   "icons": [
     {
       "src": "/icon-192.png",
@@ -21,22 +22,22 @@
       "purpose": "any maskable"
     }
   ],
-  "categories": ["portfolio", "software", "engineering", "technology"],
-  "screenshots": [],
+  "categories": ["business", "productivity", "technology"],
   "shortcuts": [
     {
-      "name": "Contact",
+      "name": "Contact Me",
       "short_name": "Contact",
       "description": "Get in touch for freelance work",
       "url": "/#contact",
       "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
     },
     {
-      "name": "Projects",
+      "name": "View Projects",
       "short_name": "Projects",
-      "description": "View featured projects",
+      "description": "Browse featured projects",
       "url": "/#projects",
       "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
     }
-  ]
+  ],
+  "prefer_related_applications": false
 }

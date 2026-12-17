@@ -17,20 +17,40 @@ export function Contact() {
   })
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setStatus('submitting')
 
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 1500))
+    try {
+      // Include honeypot field (hidden from users)
+      const formDataToSend = new FormData(e.currentTarget)
+      formDataToSend.append('website_url', '') // Honeypot - bots fill this
 
-    // In production, this would call your backend/API
-    // const response = await fetch('/api/contact', { method: 'POST', body: JSON.stringify(formData) })
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        body: formDataToSend,
+      })
 
-    setStatus('success')
-    setFormData({ name: '', email: '', company: '', projectType: '', budget: '', timeline: '', message: '' })
+      const data = await response.json()
 
-    setTimeout(() => setStatus('idle'), 5000)
+      if (!response.ok) {
+        // Handle validation errors
+        if (data.errors) {
+          // Could set field-specific errors here
+          throw new Error(Object.values(data.errors).join(', '))
+        }
+        throw new Error(data.error || 'Failed to send message')
+      }
+
+      setStatus('success')
+      setFormData({ name: '', email: '', company: '', projectType: '', budget: '', timeline: '', message: '' })
+      e.currentTarget.reset()
+
+      setTimeout(() => setStatus('idle'), 5000)
+    } catch (error) {
+      setStatus('error')
+      setTimeout(() => setStatus('idle'), 5000)
+    }
   }
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -258,6 +278,17 @@ export function Contact() {
                   onChange={handleChange}
                   className="w-full px-4 py-3 bg-zinc-800/50 border border-white/10 rounded-xl text-white placeholder-zinc-500 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 focus:outline-none transition-all resize-none"
                   placeholder="Describe your project, challenges, goals, and any specific requirements..."
+                />
+
+                {/* Honeypot field - hidden from users, filled by bots */}
+                <input
+                  type="text"
+                  name="website_url"
+                  id="website_url"
+                  autoComplete="off"
+                  tabIndex={-1}
+                  style={{ display: 'none', position: 'absolute', left: '-9999px', opacity: 0, pointerEvents: 'none' }}
+                  aria-hidden="true"
                 />
               </div>
 
