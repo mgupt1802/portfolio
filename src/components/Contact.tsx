@@ -17,8 +17,41 @@ export function Contact() {
   })
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
 
+  const [errors, setErrors] = useState<Record<string, string>>({})
+
+  const validateForm = (): boolean => {
+    const newErrors: Record<string, string> = {}
+
+    if (!formData.name.trim() || formData.name.trim().length < 2) {
+      newErrors.name = 'Name must be at least 2 characters'
+    }
+
+    if (!formData.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+      newErrors.email = 'Valid email is required'
+    }
+
+    if (!formData.projectType) {
+      newErrors.projectType = 'Project type is required'
+    }
+
+    if (!formData.message.trim() || formData.message.trim().length < 20) {
+      newErrors.message = 'Message must be at least 20 characters'
+    }
+
+    setErrors(newErrors)
+    return Object.keys(newErrors).length === 0
+  }
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+
+    // Client-side validation
+    if (!validateForm()) {
+      setStatus('error')
+      setTimeout(() => setStatus('idle'), 5000)
+      return
+    }
+
     setStatus('submitting')
 
     try {
@@ -34,9 +67,9 @@ export function Contact() {
       const data = await response.json()
 
       if (!response.ok) {
-        // Handle validation errors
+        // Handle validation errors from server
         if (data.errors) {
-          // Could set field-specific errors here
+          setErrors(data.errors)
           throw new Error(Object.values(data.errors).join(', '))
         }
         throw new Error(data.error || 'Failed to send message')
@@ -44,6 +77,7 @@ export function Contact() {
 
       setStatus('success')
       setFormData({ name: '', email: '', company: '', projectType: '', budget: '', timeline: '', message: '' })
+      setErrors({})
       e.currentTarget.reset()
 
       setTimeout(() => setStatus('idle'), 5000)
@@ -169,9 +203,13 @@ export function Contact() {
                     required
                     value={formData.name}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 bg-zinc-800/50 border border-white/10 rounded-xl text-white placeholder-zinc-500 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 focus:outline-none transition-all"
+                    className={cn(
+                      'w-full px-4 py-3 bg-zinc-800/50 border border-white/10 rounded-xl text-white placeholder-zinc-500 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 focus:outline-none transition-all',
+                      errors.name && 'border-red-500 focus:border-red-500 focus:ring-red-500/20'
+                    )}
                     placeholder="John Doe"
                   />
+                  {errors.name && <p className="text-xs text-red-400 mt-1" role="alert">{errors.name}</p>}
                 </div>
                 <div>
                   <label htmlFor="email" className="block text-sm font-medium text-zinc-300 mb-2">
@@ -184,9 +222,13 @@ export function Contact() {
                     required
                     value={formData.email}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 bg-zinc-800/50 border border-white/10 rounded-xl text-white placeholder-zinc-500 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 focus:outline-none transition-all"
+                    className={cn(
+                      'w-full px-4 py-3 bg-zinc-800/50 border border-white/10 rounded-xl text-white placeholder-zinc-500 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 focus:outline-none transition-all',
+                      errors.email && 'border-red-500 focus:border-red-500 focus:ring-red-500/20'
+                    )}
                     placeholder="john@company.com"
                   />
+                  {errors.email && <p className="text-xs text-red-400 mt-1" role="alert">{errors.email}</p>}
                 </div>
               </div>
 
@@ -215,7 +257,10 @@ export function Contact() {
                     required
                     value={formData.projectType}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 bg-zinc-800/50 border border-white/10 rounded-xl text-white focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 focus:outline-none transition-all appearance-none bg-no-repeat bg-right"
+                    className={cn(
+                      'w-full px-4 py-3 bg-zinc-800/50 border border-white/10 rounded-xl text-white focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 focus:outline-none transition-all appearance-none bg-no-repeat bg-right',
+                      errors.projectType && 'border-red-500 focus:border-red-500 focus:ring-red-500/20'
+                    )}
                     style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2716%27 height=%2716%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%2371717A%27 stroke-width=%272%27%3E%3Cpath d=%27M6 9l6 6 6-6%27/%3E%3C/svg%3E")', backgroundPosition: 'right 12px center' }}
                   >
                     <option value="">Select project type</option>
@@ -223,6 +268,7 @@ export function Contact() {
                       <option key={opt.value} value={opt.value}>{opt.label}</option>
                     ))}
                   </select>
+                  {errors.projectType && <p className="text-xs text-red-400 mt-1" role="alert">{errors.projectType}</p>}
                 </div>
               </div>
 
@@ -265,7 +311,7 @@ export function Contact() {
                 </div>
               </div>
 
-              <div className="mb-4 flex-1">
+              <div className="mb-4">
                 <label htmlFor="message" className="block text-sm font-medium text-zinc-300 mb-2">
                   Project Details *
                 </label>
@@ -276,9 +322,15 @@ export function Contact() {
                   rows={4}
                   value={formData.message}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 bg-zinc-800/50 border border-white/10 rounded-xl text-white placeholder-zinc-500 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 focus:outline-none transition-all resize-none"
+                  className={cn(
+                    'w-full px-4 py-3 bg-zinc-800/50 border border-white/10 rounded-xl text-white placeholder-zinc-500 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 focus:outline-none transition-all resize-none',
+                    errors.message && 'border-red-500 focus:border-red-500 focus:ring-red-500/20'
+                  )}
                   placeholder="Describe your project, challenges, goals, and any specific requirements..."
                 />
+                {errors.message && (
+                  <p className="text-xs text-red-400 mt-1" role="alert">{errors.message}</p>
+                )}
 
                 {/* Honeypot field - hidden from users, filled by bots */}
                 <input
