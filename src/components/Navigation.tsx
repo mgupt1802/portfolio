@@ -38,8 +38,8 @@ export function Navigation() {
     const element = document.querySelector(href)
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' })
-      setIsMobileMenuOpen(false)
     }
+    setIsMobileMenuOpen(false)
   }
 
   return (
@@ -158,11 +158,12 @@ export function Navigation() {
               >
                 <div className="px-4 py-6 space-y-4">
                   {navItems.map((item, index) => (
-                    <motion.button
+                    <motion.a
                       key={item.href}
-                      onClick={() => scrollToSection(item.href)}
+                      href={item.href}
+                      onClick={() => setIsMobileMenuOpen(false)}
                       className={cn(
-                        'w-full text-left px-4 py-3 rounded-xl text-base font-medium transition-all',
+                        'block w-full text-left px-4 py-3 rounded-xl text-base font-medium transition-all',
                         activeSection === item.href
                           ? 'bg-primary-500/20 text-primary-400 border border-primary-500/30'
                           : 'text-zinc-300 hover:bg-white/5 hover:text-white'
@@ -170,13 +171,13 @@ export function Navigation() {
                       initial={{ opacity: 0, x: -20 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: 0.05 * (index + 1), duration: 0.3 }}
-                      style={{ cursor: 'pointer' }}
                     >
                       {item.label}
-                    </motion.button>
+                    </motion.a>
                   ))}
                   <motion.a
                     href="#contact"
+                    onClick={() => setIsMobileMenuOpen(false)}
                     className="block w-full text-center px-6 py-4 text-base font-medium text-zinc-950 bg-gradient-to-r from-primary-400 to-accent-500 rounded-xl shadow-lg shadow-primary-400/30"
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
