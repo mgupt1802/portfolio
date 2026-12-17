@@ -61,19 +61,19 @@ export function Contact() {
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-          {/* Left Column: Contact Info + What You Get */}
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
+          {/* Left Column: Contact Info + What You Get - Equal height rows */}
           <motion.div
-            className="flex flex-col gap-6 h-full"
+            className="grid grid-rows-[1fr_1fr] gap-6 h-full min-h-[500px]"
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
             {/* Get In Touch */}
-            <div className="bg-zinc-900/50 backdrop-blur-xl border border-white/10 rounded-2xl p-8 flex-1 flex flex-col">
-              <h3 className="text-2xl font-bold text-white mb-6">Get In Touch</h3>
-              <div className="space-y-4 flex-1">
+            <div className="bg-zinc-900/50 backdrop-blur-xl border border-white/10 rounded-2xl p-8 h-full flex flex-col">
+              <h3 className="text-2xl font-bold text-white mb-6 flex-shrink-0">Get In Touch</h3>
+              <div className="space-y-4 flex-1 overflow-hidden">
                 {contact.contactInfo.map((item, index) => (
                   <motion.a
                     key={item.label}
@@ -104,20 +104,20 @@ export function Contact() {
             </div>
 
             {/* What You Get */}
-            <div className="bg-zinc-900/50 backdrop-blur-xl border border-white/10 rounded-2xl p-8">
-              <h3 className="text-2xl font-bold text-white mb-6">What You Get</h3>
-              <div className="grid sm:grid-cols-2 gap-4">
+            <div className="bg-zinc-900/50 backdrop-blur-xl border border-white/10 rounded-2xl p-8 h-full flex flex-col">
+              <h3 className="text-2xl font-bold text-white mb-6 flex-shrink-0">What You Get</h3>
+              <div className="grid sm:grid-cols-2 gap-4 flex-1">
                 {contact.whatYouGet.map((item, index) => (
                   <motion.div
                     key={item.title}
-                    className="flex items-start gap-3 p-4 rounded-xl bg-zinc-800/50 border border-white/5 hover:border-primary-500/30 hover:bg-white/5 transition-all duration-300 h-full"
+                    className="flex items-start gap-3 p-4 rounded-xl bg-zinc-800/50 border border-white/5 hover:border-primary-500/30 hover:bg-white/5 transition-all duration-300 h-full flex-1 flex flex-col"
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.3, delay: 0.2 + index * 0.05 }}
                   >
                     <span className="text-2xl flex-shrink-0">{item.icon}</span>
-                    <div className="flex-1 min-w-0">
+                    <div className="flex-1 min-w-0 flex flex-col justify-center">
                       <h4 className="font-semibold text-white">{item.title}</h4>
                       <p className="text-sm text-zinc-400">{item.desc}</p>
                     </div>
@@ -133,7 +133,7 @@ export function Contact() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="h-full"
+            className="h-full min-h-[500px]"
           >
             <form onSubmit={handleSubmit} className="bg-zinc-900/50 backdrop-blur-xl border border-white/10 rounded-2xl p-8 h-full flex flex-col" noValidate>
               <div className="grid sm:grid-cols-2 gap-4 mb-4">
@@ -293,7 +293,7 @@ export function Contact() {
                 type="submit"
                 disabled={status === 'submitting'}
                 className={cn(
-                  'w-full px-6 py-4 text-base font-semibold text-zinc-950 rounded-xl',
+                  'w-full px-6 py-4 text-base font-semibold text-zinc-950 rounded-xl mt-auto',
                   'bg-gradient-to-r from-primary-400 to-accent-500',
                   'shadow-lg shadow-primary-400/30',
                   'hover:shadow-xl hover:shadow-primary-400/50',
