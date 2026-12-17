@@ -1,5 +1,6 @@
 'use client'
 
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { cn } from '@/lib/utils'
 import { config } from '@/lib/config'
@@ -19,6 +20,12 @@ const sortedProjects = [...projects].sort((a, b) => {
 
 export function Projects() {
   const { projects: projectsConfig } = config
+  const [activeFilter, setActiveFilter] = useState('All')
+
+  // Filter projects based on active filter
+  const filteredProjects = activeFilter === 'All'
+    ? sortedProjects
+    : sortedProjects.filter(p => p.category === activeFilter)
 
   return (
     <section id="projects" className="relative py-20 sm:py-28 lg:py-32 overflow-hidden">
@@ -54,11 +61,14 @@ export function Projects() {
           {projectsConfig.filterCategories.map((filter, index) => (
             <motion.button
               key={filter}
+              onClick={() => setActiveFilter(filter)}
               className={cn(
                 'px-4 py-2 rounded-full text-sm font-medium transition-all',
                 'bg-zinc-900/50 backdrop-blur-xl border border-white/10',
                 'hover:border-primary-500/50 hover:text-white hover:bg-primary-500/10',
-                filter === 'All' && 'bg-primary-500/20 border-primary-500/30 text-primary-400'
+                activeFilter === filter
+                  ? 'bg-primary-500/20 border-primary-500/30 text-primary-400'
+                  : ''
               )}
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -71,10 +81,15 @@ export function Projects() {
 
         {/* Projects Grid */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {sortedProjects.map((project, index) => (
+          {filteredProjects.map((project, index) => (
             <ProjectCard key={project.title} project={project} index={index} />
           ))}
         </div>
+        {filteredProjects.length === 0 && (
+          <div className="col-span-full text-center py-12 text-zinc-500">
+            No projects found in this category
+          </div>
+        )}
 
         {/* View More */}
         <motion.div
