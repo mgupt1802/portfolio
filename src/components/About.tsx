@@ -142,13 +142,9 @@ export function About() {
               </div>
             </div>
 
-            {/* Floating Code Snippet */}
-            <motion.div
-              className="absolute -bottom-8 -right-8 md:-bottom-12 md:-right-12 hidden lg:block"
-              animate={{ y: [0, -15, 0], rotate: [0, 1, -1, 0] }}
-              transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
-            >
-              <div className="bg-zinc-950/95 backdrop-blur-xl border border-white/10 rounded-xl p-4 font-mono text-xs text-zinc-300 shadow-2xl min-w-[300px]">
+            {/* Code Snippet */}
+            <div className="mt-8 hidden lg:block">
+              <div className="bg-zinc-950/95 backdrop-blur-xl border border-white/10 rounded-xl p-4 font-mono text-xs text-zinc-300 shadow-2xl">
                 <div className="flex items-center gap-2 mb-3">
                   <div className="w-3 h-3 rounded-full bg-red-500" />
                   <div className="w-3 h-3 rounded-full bg-yellow-500" />
@@ -175,7 +171,7 @@ public class ClusterConfig {
 }`}
                 </pre>
               </div>
-            </motion.div>
+            </div>
           </motion.div>
         </div>
       </div>
