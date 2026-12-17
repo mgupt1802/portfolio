@@ -119,7 +119,7 @@ export function Contact() {
         <div className="space-y-6 lg:grid lg:grid-cols-2 lg:gap-12 lg:space-y-0">
           {/* Left Column: Contact Info + What You Get - Stack on mobile, side-by-side on lg */}
           <motion.div
-            className="space-y-4 lg:grid lg:grid-rows-[1fr_1fr] lg:gap-6 min-h-[400px] lg:min-h-[500px]"
+            className="space-y-4 lg:grid lg:grid-rows-[1fr_1fr] lg:gap-6"
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -188,9 +188,9 @@ export function Contact() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="min-h-[400px] lg:min-h-[500px]"
+            className=""
           >
-            <form onSubmit={handleSubmit} className="bg-zinc-900/50 backdrop-blur-xl border border-white/10 rounded-2xl p-6 sm:p-8 h-full flex flex-col" noValidate>
+            <form onSubmit={handleSubmit} className="bg-zinc-900/50 backdrop-blur-xl border border-white/10 rounded-2xl p-6 sm:p-8" noValidate>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-4">
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium text-zinc-300 mb-2">
@@ -377,7 +377,7 @@ export function Contact() {
                 type="submit"
                 disabled={status === 'submitting'}
                 className={cn(
-                  'w-full px-6 py-4 text-base font-semibold text-zinc-950 rounded-xl mt-auto',
+                  'w-full px-6 py-4 text-base font-semibold text-zinc-950 rounded-xl',
                   'bg-gradient-to-r from-primary-400 to-accent-500',
                   'shadow-lg shadow-primary-400/30',
                   'hover:shadow-xl hover:shadow-primary-400/50',
