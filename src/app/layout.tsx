@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono, Space_Grotesk } from 'next/font/google'
 import './globals.css'
 import { config } from '@/lib/config'
 import { PWARegistrar } from '@/components/PWARegistrar'
+import { Analytics } from '@vercel/analytics/next'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -141,6 +142,7 @@ export default function RootLayout({
       <body className="min-h-screen bg-zinc-950 text-zinc-50 antialiased">
         <div className="relative z-10">{children}</div>
         <PWARegistrar />
+        <Analytics />
       </body>
     </html>
   )
