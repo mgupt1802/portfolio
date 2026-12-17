@@ -8,8 +8,8 @@ export function About() {
     { name: 'Java / Spring Boot', level: 95, category: 'Backend' },
     { name: 'Kubernetes / Docker', level: 90, category: 'DevOps' },
     { name: 'CI/CD (GitHub Actions)', level: 90, category: 'DevOps' },
-    { name: 'Go / Python', level: 85, category: 'Backend' },
-    { name: 'TypeScript / React', level: 80, category: 'Frontend' },
+    { name: 'Python / TypeScript', level: 85, category: 'Backend' },
+    { name: 'React / Next.js', level: 80, category: 'Frontend' },
     { name: 'AI / LLM Engineering', level: 85, category: 'AI' },
     { name: 'PostgreSQL / Redis', level: 85, category: 'Database' },
     { name: 'Observability (Prometheus/Grafana)', level: 80, category: 'DevOps' },
@@ -35,8 +35,9 @@ export function About() {
             Building <span className="bg-gradient-to-r from-primary-400 to-accent-500 bg-clip-text text-transparent"> Production-Ready Systems </span> at Scale
           </h2>
           <p className="max-w-2xl mx-auto text-lg text-zinc-400 leading-relaxed">
-            Senior Software Engineer with 5+ years of experience architecting cloud-native platforms,
-            automating infrastructure, and delivering high-impact solutions across fintech, e-commerce, and AI domains.
+            Software Engineer Lead with 5+ years in healthcare technology, building AI-assisted engineering
+            workflows on a foundation of high-scale backend and cloud systems (Java, Python, Spring Boot, Kafka, AWS).
+            Leads a 5-engineer team applying LLMs to code review and automation. Built a Hackathon-winning LLM vulnerability fixer adopted by 50+ engineers.
           </p>
         </motion.div>
 
@@ -53,7 +54,7 @@ export function About() {
               <h3 className="text-2xl font-bold text-white mb-4">What I Do</h3>
               <div className="space-y-4 text-zinc-300 leading-relaxed">
                 <p>
-                  I specialize in designing and operating <strong className="text-white">cloud-native systems</strong> that handle millions of requests with 99.99% uptime.
+                  I specialize in designing and operating <strong className="text-white">cloud-native systems</strong> that handle millions of requests with 99.9% uptime.
                   My expertise spans the full stack — from Kubernetes cluster architecture and GitOps workflows to
                   event-driven microservices and AI/ML pipeline orchestration.
                 </p>
@@ -72,10 +73,10 @@ export function About() {
             {/* Highlights */}
             <div className="grid sm:grid-cols-2 gap-4">
               {[
-                { icon: '☁️', title: 'Cloud Native', desc: 'K8s, Helm, Kustomize, Operators' },
-                { icon: '🔄', title: 'GitOps & CI/CD', desc: 'ArgoCD, Flux, GitHub Actions' },
-                { icon: '🤖', title: 'AI Engineering', desc: 'MCP, RAG, Agents, Fine-tuning' },
-                { icon: '📊', title: 'Observability', desc: 'Prometheus, Grafana, Jaeger, ELK' },
+                { icon: '☁️', title: 'Cloud Native', desc: 'K8s, Helm, Kustomize, AWS' },
+                { icon: '🔄', title: 'GitOps & CI/CD', desc: 'GitHub Actions, ArgoCD, Jenkins' },
+                { icon: '🤖', title: 'AI Engineering', desc: 'MCP, RAG, LLM Evals, RLHF' },
+                { icon: '📊', title: 'Observability', desc: 'Prometheus, Grafana, OpenTelemetry' },
               ].map((item, index) => (
                 <motion.div
                   key={item.title}

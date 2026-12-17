@@ -5,81 +5,74 @@ import { cn } from '@/lib/utils'
 
 const skillCategories = [
   {
-    category: 'Backend & APIs',
-    icon: '⚙️',
+    category: 'AI / LLM Engineering',
+    icon: '🤖',
+    color: 'from-purple-500 to-pink-500',
+    skills: [
+      { name: 'LLM Integration & Evaluation', proficiency: 90 },
+      { name: 'Prompt Engineering', proficiency: 88 },
+      { name: 'AI-Assisted Code Review', proficiency: 85 },
+      { name: 'AI-Driven Workflow Automation', proficiency: 85 },
+      { name: 'RLHF Fundamentals', proficiency: 80 },
+      { name: 'AI Training Data Review / Annotation', proficiency: 82 },
+    ],
+  },
+  {
+    category: 'Languages',
+    icon: '💻',
     color: 'from-blue-500 to-cyan-500',
     skills: [
-      { name: 'Java 21 / Spring Boot 3.3', proficiency: 95 },
-      { name: 'Spring WebFlux / Reactive', proficiency: 90 },
-      { name: 'Go / Python', proficiency: 85 },
-      { name: 'GraphQL / REST / gRPC', proficiency: 88 },
-      { name: 'Spring Security / OAuth2', proficiency: 90 },
-      { name: 'Spring Cloud / Config', proficiency: 85 },
+      { name: 'Java', proficiency: 95 },
+      { name: 'Python', proficiency: 90 },
+      { name: 'JavaScript / TypeScript', proficiency: 88 },
+      { name: 'SQL', proficiency: 85 },
+      { name: 'HTML / CSS', proficiency: 85 },
+    ],
+  },
+  {
+    category: 'Backend & Web',
+    icon: '⚙️',
+    color: 'from-emerald-500 to-teal-500',
+    skills: [
+      { name: 'Spring Boot / Microservices', proficiency: 95 },
+      { name: 'REST APIs', proficiency: 90 },
+      { name: 'Node.js / Express.js', proficiency: 85 },
+      { name: 'React.js / Next.js', proficiency: 85 },
     ],
   },
   {
     category: 'Cloud & DevOps',
     icon: '☁️',
-    color: 'from-emerald-500 to-teal-500',
-    skills: [
-      { name: 'Kubernetes (EKS/GKE/AKS)', proficiency: 90 },
-      { name: 'Docker / Podman / BuildKit', proficiency: 92 },
-      { name: 'Helm / Kustomize / Operators', proficiency: 88 },
-      { name: 'GitHub Actions / ArgoCD / Flux', proficiency: 90 },
-      { name: 'Terraform / Crossplane', proficiency: 80 },
-      { name: 'Prometheus / Grafana / Jaeger', proficiency: 85 },
-    ],
-  },
-  {
-    category: 'Data & Messaging',
-    icon: '📊',
     color: 'from-amber-500 to-orange-500',
     skills: [
-      { name: 'PostgreSQL / MySQL / CockroachDB', proficiency: 88 },
-      { name: 'Redis / Valkey / Dragonfly', proficiency: 85 },
-      { name: 'Apache Kafka / Redpanda', proficiency: 85 },
-      { name: 'MongoDB / Elasticsearch', proficiency: 80 },
-      { name: 'R2DBC / Reactive Streams', proficiency: 82 },
-      { name: 'ClickHouse / TimescaleDB', proficiency: 75 },
+      { name: 'AWS (EC2, S3, Lambda, Step Functions, Route 53)', proficiency: 90 },
+      { name: 'Docker / Kubernetes', proficiency: 90 },
+      { name: 'GitHub Actions / Jenkins', proficiency: 90 },
+      { name: 'JFrog Artifactory', proficiency: 85 },
     ],
   },
   {
-    category: 'AI / LLM Engineering',
-    icon: '🤖',
-    color: 'from-purple-500 to-pink-500',
-    skills: [
-      { name: 'MCP (Model Context Protocol)', proficiency: 85 },
-      { name: 'RAG / Vector Databases', proficiency: 85 },
-      { name: 'Agent Frameworks (LangGraph)', proficiency: 80 },
-      { name: 'Fine-tuning / LoRA / QLoRA', proficiency: 75 },
-      { name: 'Prompt Engineering / Evals', proficiency: 88 },
-      { name: 'OpenAI / Anthropic / Local LLMs', proficiency: 85 },
-    ],
-  },
-  {
-    category: 'Frontend & Modern Web',
-    icon: '🎨',
+    category: 'Data & Streaming',
+    icon: '📊',
     color: 'from-rose-500 to-fuchsia-500',
     skills: [
-      { name: 'TypeScript / React 18 / Next.js 14', proficiency: 80 },
-      { name: 'Tailwind CSS / Framer Motion', proficiency: 82 },
-      { name: 'Three.js / React Three Fiber', proficiency: 70 },
-      { name: 'tRPC / React Query / Zustand', proficiency: 78 },
-      { name: 'Storybook / Chromatic / Testing', proficiency: 75 },
-      { name: 'PWA / WebAssembly / WASM', proficiency: 65 },
+      { name: 'Apache Kafka', proficiency: 90 },
+      { name: 'Apache Airflow', proficiency: 85 },
+      { name: 'MongoDB', proficiency: 85 },
+      { name: 'MySQL / PostgreSQL', proficiency: 88 },
+      { name: 'Redis', proficiency: 85 },
     ],
   },
   {
-    category: 'Architecture & Practices',
+    category: 'Engineering Practices',
     icon: '🏗️',
     color: 'from-indigo-500 to-violet-500',
     skills: [
-      { name: 'System Design / Microservices', proficiency: 90 },
-      { name: 'Event-Driven / CQRS / Event Sourcing', proficiency: 85 },
-      { name: 'Domain-Driven Design (DDD)', proficiency: 82 },
-      { name: 'SOLID / Clean Architecture', proficiency: 90 },
-      { name: 'TDD / BDD / Contract Testing', proficiency: 80 },
-      { name: 'Security / Threat Modeling', proficiency: 82 },
+      { name: 'System Design', proficiency: 90 },
+      { name: 'OOP / SOLID', proficiency: 90 },
+      { name: 'SonarQube', proficiency: 85 },
+      { name: 'JUnit / Mockito', proficiency: 88 },
+      { name: 'Postman / Jira / Agile', proficiency: 90 },
     ],
   },
 ]
@@ -187,7 +180,7 @@ export function Skills() {
             </motion.div>
           ))}
 
-          {/* Certifications / Learning */}
+          {/* Currently Exploring */}
           <motion.div
             className={cn(
               'relative bg-zinc-900/50 backdrop-blur-xl border border-white/10 rounded-2xl p-6',
@@ -200,26 +193,28 @@ export function Skills() {
             transition={{ duration: 0.5, delay: 0.6 }}
           >
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl bg-gradient-to-br from-amber-500 to-orange-500">
-                📜
+              <div className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl bg-gradient-to-br from-purple-500 to-pink-500">
+                🚀
               </div>
               <div>
-                <h3 className="text-xl font-bold text-white">Certifications & Learning</h3>
+                <h3 className="text-xl font-bold text-white">Currently Exploring</h3>
                 <p className="text-sm text-zinc-400">Always growing</p>
               </div>
             </div>
 
             <div className="space-y-3">
               {[
-                'CKA - Certified Kubernetes Administrator',
-                'CKAD - Certified Kubernetes App Developer',
-                'AWS Solutions Architect Associate',
-                'Spring Professional Certification',
-                'Currently: AI Engineering Specialization (DeepLearning.AI)',
-                'Currently: Advanced System Design (ByteByteGo)',
-              ].map((cert, index) => (
+                'MCP Server Ecosystem',
+                'Local LLMs (Ollama/vLLM)',
+                'Rust for Systems Programming',
+                'Platform Engineering / IDP',
+                'GitOps with Flux v2',
+                'OpenTelemetry / OTel',
+                'eBPF / Cilium',
+                'WebAssembly (WASM) in K8s',
+              ].map((tech, index) => (
                 <motion.div
-                  key={cert}
+                  key={tech}
                   className="flex items-start gap-3 p-3 bg-zinc-800/50 rounded-xl hover:bg-zinc-800 transition-colors"
                   initial={{ opacity: 0, x: -20 }}
                   whileInView={{ opacity: 1, x: 0 }}
@@ -229,46 +224,12 @@ export function Skills() {
                   <svg className="w-5 h-5 text-primary-400 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                   </svg>
-                  <span className="text-sm text-zinc-300">{cert}</span>
+                  <span className="text-sm text-zinc-300">{tech}</span>
                 </motion.div>
               ))}
             </div>
           </motion.div>
         </div>
-
-        {/* Tech Radar */}
-        <motion.div
-          className="mt-16 relative"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.7 }}
-        >
-          <h3 className="text-2xl font-bold text-white text-center mb-8">Currently Exploring</h3>
-          <div className="flex flex-wrap justify-center gap-3">
-            {[
-              'WebAssembly (WASM) in K8s',
-              'eBPF / Cilium',
-              'Local LLMs (Ollama/vLLM)',
-              'MCP Server Ecosystem',
-              'Rust for Systems Programming',
-              'Platform Engineering / IDP',
-              'GitOps with Flux v2',
-              'OpenTelemetry / OTel',
-            ].map((tech, index) => (
-              <motion.span
-                key={tech}
-                className="px-4 py-2 rounded-full bg-zinc-900/50 backdrop-blur-xl border border-white/10 text-sm text-zinc-300 hover:border-primary-500/50 hover:text-white hover:bg-primary-500/10 transition-all duration-300 cursor-default"
-                initial={{ opacity: 0, scale: 0.8 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.3, delay: 0.1 + index * 0.05, type: 'spring' }}
-              >
-                {tech}
-              </motion.span>
-            ))}
-          </div>
-        </motion.div>
       </div>
     </section>
   )

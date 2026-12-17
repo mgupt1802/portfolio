@@ -5,71 +5,66 @@ import { cn } from '@/lib/utils'
 
 const experiences = [
   {
-    role: 'Senior Software Engineer Lead',
-    company: 'Tech Company',
-    period: '2022 — Present',
-    location: 'Bangalore, India',
-    description: 'Leading cloud-native platform engineering for high-scale fintech systems. Architected and operate Kubernetes platforms serving millions of daily transactions with 99.99% uptime.',
+    role: 'Software Engineer Lead',
+    company: 'Healthcare Technology Company',
+    period: 'Aug 2026 — Present',
+    location: 'Gurgaon, India',
+    description: 'Leading a team of 5 engineers, setting technical direction for AI-assisted delivery: AI-driven code review, prompt-engineered automation and LLM-based tooling. Own technical evaluation of AI-generated code and automation output before production rollout. Mentor engineers on responsible use of AI tooling in Java/Spring Boot and DevOps workflows while maintaining sprint delivery and code-quality standards.',
     achievements: [
-      'Designed multi-cluster Kubernetes platform (EKS/GKE) with GitOps (ArgoCD/Flux) reducing deployment time from 2hrs to 15mins',
-      'Built event-driven microservices framework with Kafka, Outbox pattern, and Saga orchestration handling 50K+ events/sec',
-      'Implemented comprehensive observability stack (Prometheus, Grafana, Jaeger, OpenTelemetry) cutting MTTR by 60%',
-      'Led migration from monolith to microservices, decomposing 12 bounded contexts with zero-downtime strategy',
-      'Established Platform Engineering team practices: IDP with Backstage, self-service templates, golden paths',
-      'Mentored 8 engineers, conducted 200+ code reviews, improved test coverage from 45% to 85%',
+      'Lead a team of 5 engineers building AI-assisted engineering workflows',
+      'Own technical evaluation of AI-generated code and automation output before production rollout',
+      'Mentor engineers on responsible use of AI tooling in Java/Spring Boot and DevOps workflows',
+      'Holding sprint delivery and code-quality standards while team adopts AI-assisted review',
     ],
-    tech: ['Kubernetes', 'Java/Spring Boot', 'Kafka', 'ArgoCD', 'Prometheus', 'Terraform', 'Go', 'Python'],
+    tech: ['Java', 'Spring Boot', 'Python', 'LLM', 'AI', 'Kubernetes', 'AWS', 'GitHub Actions'],
     type: 'full-time',
   },
   {
-    role: 'Staff Software Engineer (Contract)',
-    company: 'AI Startup',
-    period: '2024 — Present (Part-time)',
-    location: 'Remote',
-    description: 'Building production-grade AI agent infrastructure. Designed MCP server ecosystem, RAG pipelines, and evaluation frameworks for LLM applications.',
-    achievements: [
-      'Built MCP (Model Context Protocol) server boilerplate with Spring Boot 3.3, WebSocket/SSE transport, K8s-native',
-      'Developed multi-agent orchestration platform with LangGraph, human-in-the-loop workflows, and evaluation harness',
-      'Created RAG pipeline with pgvector, hybrid search, and re-ranking achieving 92% retrieval accuracy',
-      'Implemented local LLM inference optimization with vLLM/Ollama reducing costs by 80% vs API providers',
-      'Open-sourced Local MCP SQLite server (Deno) for Claude Desktop integration with 500+ GitHub stars',
-    ],
-    tech: ['Python', 'LangGraph', 'MCP', 'Spring Boot', 'PostgreSQL/pgvector', 'vLLM', 'Deno', 'TypeScript'],
-    type: 'contract',
-  },
-  {
     role: 'Senior Software Engineer',
-    company: 'E-commerce Platform',
-    period: '2020 — 2022',
+    company: 'Healthcare Technology Company',
+    period: 'Feb 2025 — Aug 2026',
     location: 'Gurgaon, India',
-    description: 'Core platform engineering for high-traffic e-commerce systems. Built scalable order management, inventory, and payment processing services.',
+    description: 'Built an AI-powered security remediation tool that won internal Hackathon 2025, cutting remediation time from 3 days to 1. Led 6 engineers on infrastructure migration and DevOps projects, achieving 100% sprint delivery through design reviews and pair programming.',
     achievements: [
-      'Architected order management system handling 100K+ orders/day with event sourcing and CQRS',
-      'Designed payment gateway integration framework supporting 15+ providers with circuit breaker patterns',
-      'Implemented distributed tracing with OpenTelemetry across 25+ services reducing debugging time by 70%',
-      'Built CI/CD pipelines with GitHub Actions, Helm, and ArgoCD enabling 50+ deployments/day',
-      'Optimized PostgreSQL queries and introduced read replicas cutting P99 latency from 800ms to 120ms',
-      'Led Kafka migration from self-managed to Confluent Cloud saving 40% operational overhead',
+      'Built AI-powered security remediation tool (Hackathon 2025 Winner) cutting remediation from 3 days to 1, adopted by 50+ engineers',
+      'Led 6 engineers on infrastructure migration and DevOps projects with 100% sprint delivery',
+      'Migrated 100+ CI/CD pipelines from Jenkins to GitHub Actions, raising deployment speed 30% and lowering failure rate 25%',
+      'Migrated 20+ legacy services to cloud-native microservices (Spring Boot, Kafka, AWS), reducing system downtime by 40%',
+      'Upgraded Apache Airflow from v2.x to v3.x across 200+ DAGs with zero data-pipeline downtime',
+      'Moved 150+ repositories to central JFrog Artifactory with centralized auth, automated image deployments and security patching for 50+ engineers',
+      'Managed Docker and Kubernetes deployments with SSO, load balancing and blue-green staging strategies',
     ],
-    tech: ['Java/Spring Boot', 'Kafka', 'PostgreSQL', 'Kubernetes', 'OpenTelemetry', 'GitHub Actions', 'Helm'],
+    tech: ['Java', 'Spring Boot', 'Kafka', 'AWS', 'Kubernetes', 'Docker', 'GitHub Actions', 'Jenkins', 'JFrog Artifactory', 'Apache Airflow', 'LLM'],
     type: 'full-time',
   },
   {
     role: 'Software Engineer',
-    company: 'FinTech Company',
-    period: '2018 — 2020',
-    location: 'Pune, India',
-    description: 'Backend development for digital banking platform. Built core banking services, transaction processing, and regulatory reporting systems.',
+    company: 'Healthcare Technology Company',
+    period: 'Oct 2021 — Feb 2025',
+    location: 'Gurgaon, India',
+    description: 'Developed backend APIs (Spring Boot, Kafka, AWS Lambda) supporting 10M+ daily healthcare transactions at 99.9% uptime across 10+ modules. Managed Kafka consumers processing 25M+ transactions/day and improved claims report generation by 50% through SQL query and index optimization.',
     achievements: [
-      'Developed core transaction processing engine handling 1M+ transactions/day with ACID guarantees',
-      'Built regulatory reporting automation (RBI, NPCI) reducing manual effort by 90%',
-      'Implemented Spring Security OAuth2 authorization server with multi-tenant support',
-      'Designed database migration strategy (Flyway/Liquibase) for zero-downtime schema evolution',
-      'Introduced contract testing (Pact) between services preventing 50+ integration issues in production',
-      'Automated infrastructure provisioning with Terraform and Ansible reducing env setup from days to hours',
+      'Developed backend APIs (Spring Boot, Kafka, AWS Lambda) supporting 10M+ daily healthcare transactions at 99.9% uptime across 10+ modules',
+      'Managed Kafka consumers processing 25M+ transactions/day',
+      'Improved claims report generation by 50% through SQL query and index optimization',
+      'Integrated SonarQube static analysis into Jenkins pipelines and led code reviews across 10+ modules, cutting code quality issues by 40% and supporting compliance',
     ],
-    tech: ['Java/Spring Boot', 'PostgreSQL', 'OAuth2', 'Terraform', 'Ansible', 'Pact', 'Kafka'],
+    tech: ['Java', 'Spring Boot', 'Kafka', 'AWS Lambda', 'AWS', 'SQL', 'SonarQube', 'Jenkins', 'PostgreSQL'],
     type: 'full-time',
+  },
+  {
+    role: 'AI Evaluator (Freelance)',
+    company: 'Alignerr, Outlier AI, Micro1, Mercor',
+    period: '2024 — Present',
+    location: 'Remote',
+    description: 'Rate LLM-generated code and text for correctness, reasoning quality and instruction adherence across frontier AI platforms. Apply prompt engineering and structured annotation to support fine-tuning and RLHF pipelines for coding and technical-reasoning tasks. Assess AI-generated code for correctness, security and best practices using production Java/Python experience.',
+    achievements: [
+      'Rate LLM-generated code and text for correctness, reasoning quality and instruction adherence across frontier AI platforms',
+      'Apply prompt engineering and structured annotation to support fine-tuning and RLHF pipelines for coding and technical-reasoning tasks',
+      'Assess AI-generated code for correctness, security and best practices using production Java/Python experience',
+    ],
+    tech: ['LLM Evaluation', 'Prompt Engineering', 'RLHF', 'Technical Annotation', 'Java', 'Python', 'AI Security'],
+    type: 'contract',
   },
 ]
 
@@ -92,8 +87,7 @@ export function Experience() {
             Experience <span className="bg-gradient-to-r from-primary-400 to-accent-500 bg-clip-text text-transparent"> That Shapes Expertise </span>
           </h2>
           <p className="max-w-2xl mx-auto text-lg text-zinc-400 leading-relaxed">
-            5+ years building and operating systems at scale. From fintech cores to AI agent platforms —
-            each role deepened my expertise in distributed systems, cloud-native architecture, and engineering excellence.
+            5+ years building and operating systems at scale in healthcare technology. From high-scale backend systems to AI-assisted engineering workflows — each role deepened my expertise in distributed systems, cloud-native architecture, and engineering excellence.
           </p>
         </motion.div>
 
@@ -194,7 +188,7 @@ function ExperienceCard({ experience, index }: { experience: typeof experiences[
           </div>
           <div className="flex items-center gap-2 text-sm text-zinc-400 whitespace-nowrap">
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 002 2v12a2 2 0 002 2z" />
             </svg>
             <span>{experience.period}</span>
           </div>

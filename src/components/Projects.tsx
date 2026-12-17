@@ -5,13 +5,31 @@ import { cn } from '@/lib/utils'
 
 const projects = [
   {
+    title: 'Dependabot Security Auto-Fixer',
+    description: 'Hackathon 2025 Winner. Built a scheduled GitHub Actions workflow that reads pom.xml, detects Dependabot CVEs and applies fixes using an LLM with a curated knowledge base of common CVE resolutions. Designed the LLM output evaluation step, validating fixes for correctness and safety before deployment; cut remediation from 3 days to under 1 with no manual intervention after setup. Adopted by 50+ engineers.',
+    tech: ['GitHub Actions', 'LLM', 'Java', 'Maven', 'Security'],
+    category: 'AI Engineering',
+    github: 'https://github.com/mgupt1802/mcp-server-boilerplate',
+    featured: true,
+    highlights: ['Hackathon Winner', 'LLM-based Fixes', 'Auto-Evaluation', '50+ Engineers'],
+  },
+  {
+    title: 'Qlasses.com - E-Learning Platform',
+    description: 'Live e-learning platform with affiliate marketing and role-based dashboards. Redis-cached APIs gave 90% faster responses, supporting 5,000+ concurrent users on AWS. Built with Node.js, MongoDB, React.js, Redis, and AWS.',
+    tech: ['Node.js', 'MongoDB', 'React.js', 'Redis', 'AWS'],
+    category: 'Full Stack',
+    github: 'https://github.com/mgupt1802/local-mcp-sqlite',
+    featured: true,
+    highlights: ['5K+ Concurrent Users', '90% Faster APIs', 'Affiliate Marketing', 'Role-based Dashboards'],
+  },
+  {
     title: 'MCP Server Boilerplate',
     description: 'Production-ready Model Context Protocol server with Spring Boot 3.3, WebFlux, Kubernetes-native deployment, full observability stack (Prometheus, Grafana, Jaeger), GitOps with ArgoCD, and multi-arch Docker builds.',
     tech: ['Java 21', 'Spring Boot 3.3', 'Kubernetes', 'Docker', 'Prometheus', 'Grafana', 'ArgoCD', 'Gradle'],
     category: 'Platform Engineering',
     github: 'https://github.com/mgupt1802/mcp-server-boilerplate',
     featured: true,
-    highlights: ['MCP 1.0 Spec Compliant', 'WebSocket + SSE Transport', 'K8s Operator Ready', 'SBOM Generation'],
+    highlights: ['MCP 1.0 Spec', 'WebSocket + SSE', 'K8s Operator Ready', 'SBOM Generation'],
   },
   {
     title: 'Local MCP SQLite Server',
@@ -28,53 +46,17 @@ const projects = [
     tech: ['Next.js 14', 'React 18', 'Tailwind CSS', 'Framer Motion', 'Three.js', 'TypeScript'],
     category: 'Frontend Engineering',
     github: 'https://github.com/mgupt1802/portfolio',
-    featured: true,
+    featured: false,
     highlights: ['App Router', '3D Background', 'Glassmorphism', 'Scroll Animations'],
   },
   {
-    title: 'Kubernetes GitOps Platform',
-    description: 'Multi-cluster GitOps platform with ArgoCD, SealedSecrets, Policy-as-Code (OPA/Gatekeeper), automated dependency updates (Renovate), and progressive delivery with Flagger.',
-    tech: ['Kubernetes', 'ArgoCD', 'Helm', 'OPA', 'Gatekeeper', 'Flagger', 'Renovate'],
-    category: 'Platform Engineering',
-    github: 'https://github.com/mgupt1802/k8s-gitops-platform',
-    featured: false,
-    highlights: ['Multi-Cluster', 'Policy-as-Code', 'Progressive Delivery', 'Auto-Dependencies'],
-  },
-  {
-    title: 'Event-Driven Microservices Framework',
-    description: 'Spring Boot 3 + Kafka framework with outbox pattern, saga orchestration, CQRS projections, contract testing (Pact), and OpenTelemetry distributed tracing.',
-    tech: ['Java 21', 'Spring Boot', 'Kafka', 'Outbox Pattern', 'Saga', 'Pact', 'OpenTelemetry'],
+    title: 'Healthcare Transaction Processing APIs',
+    description: 'Backend APIs (Spring Boot, Kafka, AWS Lambda) supporting 10M+ daily healthcare transactions at 99.9% uptime across 10+ modules. Managed Kafka consumers processing 25M+ transactions/day; improved claims report generation by 50% through SQL query and index optimization.',
+    tech: ['Java', 'Spring Boot', 'Kafka', 'AWS Lambda', 'SQL', 'PostgreSQL'],
     category: 'Backend Architecture',
-    github: 'https://github.com/mgupt1802/event-driven-framework',
+    github: 'https://github.com/mgupt1802/mcp-server-boilerplate',
     featured: false,
-    highlights: ['Outbox Pattern', 'Saga Orchestration', 'CQRS', 'Contract Testing'],
-  },
-  {
-    title: 'AI Agent Orchestration Platform',
-    description: 'Multi-agent system with LangGraph, MCP tool integration, RAG pipeline with pgvector, evaluation harness, and human-in-the-loop workflows for production AI applications.',
-    tech: ['Python', 'LangGraph', 'MCP', 'pgvector', 'FastAPI', 'PostgreSQL', 'LangSmith'],
-    category: 'AI Engineering',
-    github: 'https://github.com/mgupt1802/agent-orchestration',
-    featured: false,
-    highlights: ['Multi-Agent', 'MCP Tools', 'RAG Pipeline', 'Evaluation Harness'],
-  },
-  {
-    title: 'Distributed Tracing Library',
-    description: 'OpenTelemetry-based tracing library with automatic instrumentation for Spring Boot, Kafka, gRPC, and HTTP clients. Custom span processors, baggage propagation, and exemplars support.',
-    tech: ['Java', 'OpenTelemetry', 'Spring Boot', 'Kafka', 'gRPC', 'Prometheus'],
-    category: 'Observability',
-    github: 'https://github.com/mgupt1802/otel-tracing-lib',
-    featured: false,
-    highlights: ['Auto-Instrumentation', 'Custom Processors', 'Exemplars', 'Baggage'],
-  },
-  {
-    title: 'CLI Tool for Kubernetes Debugging',
-    description: 'Interactive kubectl plugin with fuzzy search, resource visualization, log streaming, port-forward manager, and context/namespace switcher. Built with Go and Bubble Tea.',
-    tech: ['Go', 'Bubble Tea', 'Kubernetes Client', 'Cobra', 'Viper'],
-    category: 'Developer Tools',
-    github: 'https://github.com/mgupt1802/kdebug',
-    featured: false,
-    highlights: ['Fuzzy Search', 'Log Streaming', 'Port-Forward UI', 'Context Switcher'],
+    highlights: ['10M+ Daily Transactions', '99.9% Uptime', '50% Faster Reports', '25M+ Kafka Msgs/Day'],
   },
 ]
 
@@ -110,7 +92,7 @@ export function Projects() {
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.2 }}
         >
-          {['All', 'Platform Engineering', 'AI Engineering', 'Backend Architecture', 'Frontend Engineering', 'Observability', 'Developer Tools'].map((filter, index) => (
+          {['All', 'AI Engineering', 'Platform Engineering', 'Full Stack', 'Frontend Engineering', 'Backend Architecture'].map((filter, index) => (
             <motion.button
               key={filter}
               className={cn(

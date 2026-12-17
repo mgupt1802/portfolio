@@ -40,15 +40,15 @@ export function Contact() {
     {
       icon: '📧',
       label: 'Email',
-      value: 'mohit.gupta@freelance.dev',
-      href: 'mailto:mohit.gupta@freelance.dev',
+      value: 'mgupt1802@gmail.com',
+      href: 'mailto:mgupt1802@gmail.com',
       description: 'Best for project inquiries',
     },
     {
       icon: '💼',
       label: 'LinkedIn',
-      value: 'linkedin.com/in/mgupt1802',
-      href: 'https://linkedin.com/in/mgupt1802',
+      value: 'linkedin.com/in/guptamohit004',
+      href: 'https://linkedin.com/in/guptamohit004',
       description: 'Professional network',
     },
     {
@@ -59,11 +59,11 @@ export function Contact() {
       description: 'Open source & code',
     },
     {
-      icon: '🐦',
-      label: 'Twitter/X',
-      value: '@mgupt1802',
-      href: 'https://x.com/mgupt1802',
-      description: 'Tech thoughts & updates',
+      icon: '🌐',
+      label: 'Portfolio',
+      value: 'portfolio-gamma.vercel.app',
+      href: 'https://portfolio-gamma.vercel.app',
+      description: 'Live portfolio website',
     },
   ]
 
@@ -360,7 +360,7 @@ export function Contact() {
               </motion.button>
 
               <p className="text-center text-sm text-zinc-500 mt-4">
-                Or email directly: <a href="mailto:mohit.gupta@freelance.dev" className="text-primary-400 hover:underline">mohit.gupta@freelance.dev</a>
+                Or email directly: <a href="mailto:mgupt1802@gmail.com" className="text-primary-400 hover:underline">mgupt1802@gmail.com</a>
               </p>
             </form>
           </motion.div>
